@@ -1,2 +1,9 @@
 songs/
 index.backup.html
+
+# Local setup and temporary files
+cloudflared.deb
+drive-files.json
+drive-test.html
+index.before-drive.html
+index.drive-version.html
