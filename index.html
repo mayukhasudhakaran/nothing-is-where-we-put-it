@@ -609,12 +609,32 @@ async function openthread(who) {
 }
 
 //cd player and media bar
+var musicBaseUrl = "";
+var musicServerReady = fetch(
+  "https://raw.githubusercontent.com/mayukhasudhakaran/nothing-is-where-we-put-it/main/music-server.json?t=" + Date.now(),
+  {cache: "no-store"}
+).then(function (r) {
+  if (!r.ok) throw new Error("Cannot load music server configuration");
+  return r.json();
+}).then(function (data) {
+  if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/i.test(data.baseUrl || "")) {
+    throw new Error("Invalid music server URL");
+  }
+  musicBaseUrl = data.baseUrl;
+});
+
 var audio = new Audio(), cur = 0;
 audio.volume = 0.6;
 function songname(n) { return songnames[n] || "track " + n; }
 function fmt(t) { t = Math.floor(t || 0); return Math.floor(t / 60) + ":" + (t % 60 < 10 ? "0" : "") + (t % 60); }
 function playsong(n) {
-  cur = n; audio.src = "https://graphical-electoral-scenarios-richardson.trycloudflare.com/" + n + ".mp3"; audio.play().catch(function () {});
+  cur = n; musicServerReady.then(function () {
+    if (cur !== n) return;
+    audio.src = musicBaseUrl + "/" + n + ".mp3";
+    audio.play().catch(function () {});
+}).catch(function (err) {
+    console.error("Room 16 music server unavailable:", err);
+}); audio.play().catch(function () {});
   el("mt").textContent = songname(n); el("ms").textContent = "track " + n + " of " + songsopen();
   if (panel.classList.contains("cd")) opencd();
 }
