@@ -614,7 +614,7 @@ audio.volume = 0.6;
 function songname(n) { return songnames[n] || "track " + n; }
 function fmt(t) { t = Math.floor(t || 0); return Math.floor(t / 60) + ":" + (t % 60 < 10 ? "0" : "") + (t % 60); }
 function playsong(n) {
-  cur = n; audio.src = "songs/" + n + ".mp3"; audio.play().catch(function () {});
+  cur = n; audio.src = "https://graphical-electoral-scenarios-richardson.trycloudflare.com/" + n + ".mp3"; audio.play().catch(function () {});
   el("mt").textContent = songname(n); el("ms").textContent = "track " + n + " of " + songsopen();
   if (panel.classList.contains("cd")) opencd();
 }
